@@ -27,5 +27,29 @@ pairs = Pairs.Enh.Prom.ABC(output_from_ABC)
 
 #CRHs can be built from the following code line
 graph_from_ABC = create.Crn(regul_promoters_Neu_iPSC, method="ABC")
-#the return object is a igraph object, where 
+#the return object is a igraph object with bipartite networks
+#You can use all the functions provided by igraph to analyze graph_from_ABC
+```
+You need to add membership (the CRH), where the promoter or distal element belongs to analyze CRHs in the right way.
+
+```r
+#Here we directly modify the data.frame, the column membership will be added
+output_from_ABC = add.membership(graph_from_ABC , output_from_ABC)
+```
+# CRH analysis
+Components can be generated with _igraph_ **components** function.
+```r
+components = components(graph_from_ABC)
+#returns:
+#no : the number of clusters
+#csize: the size of clusters
+#membership: the cluster to which each element belongs
+```
+
+Now if you need the number of unique promoters or distal elements per CRHs.
+```r
+#Number of unique promoters
+N_prom_per_CRH = aggregate(TagetGene~membership, output_from_ABC , function(x) length(unique(x)))
+#Number of unique distal elements
+N_distal_per_CRH = aggregate(name~membership, output_from_ABC , function(x) length(unique(x)))
 ```
