@@ -56,7 +56,7 @@ If you want to plot one specific CRH
 decompose.ABC = decompose(graph_from_ABC)
 plot(decompose.ABC[[1]], vertex.label=ifelse(names(V(decompose.ABC[[1]]))%in%unique(output_from_ABC$TargetGene), names(V(decompose.ABC[[1]])), NA))
 ```
-![](https://github.com/lmangnier/Hi-C_analysis/main/Rplot01.png)  
+[[(https://github.com/lmangnier/Hi-C_analysis/main/Rplot01.png)]]
 
 Now if you need the number of unique promoters or distal elements per CRHs.
 ```r
