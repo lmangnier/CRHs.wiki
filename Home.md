@@ -2,7 +2,10 @@
 To build CRHs, you need to use the Activity-by-contact Score (Fulco et al. 2019). Please refer to: https://github.com/broadinstitute/ABC-Enhancer-Gene-Prediction to have deeper details on how to use the ABC-Score. 
 
 # Preliminaries  
-Before introducing the code used to create CRHs
+Before introducing the code used to create CRHs, we are giving some formal definitions about what we consider as CRHs and their relevance in disease aetiology.  
+One of the main research area in genetics is to understand the biological mechanisms involved in human diseases. This remains a challenge since the majority of genetic variations (SNPs) are located within non-coding regions, making the interpretation of the underlying mechanisms difficult to interpret. Recent studies have proposed omni-genic models where auxiliary genes tend to interact with core genes at different levels possibly leading to diseases. To overcome this challenge we propose Cis-Regulatory Hubs (CRHs). Basically, CRHs are bipartite networks formed by the physical contacts between gene promoters and enhancers. Technically speaking, promoters and enhancers are nodes, while vertices represent the 3D contacts between each pair of nodes. CRHs were firstly proposed to capture direct and indirect connections between enhancers and promoters and their involvements in diseases.  
+
+[[https://github.com/lmangnier/Hi-C_analysis/blob/master/Fig1.tif|Figure 1 Paper]]
 
 # Package dependencies
 Before executing any code, please be sure that all necessary packages are installed either through *CRAN* repository or *Bioconductor*
