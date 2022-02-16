@@ -22,6 +22,7 @@ library(EnsDb.Hsapiens.v86)
 
 # CRH construction
 Since you obtained the output file from the ABC-Score, you should use **process.ABC** from _code_CRHs_ script. Basically, the function adds new columns (typeOf, startProm, endProm) and removes X chromosome contacts, since we focus on autosomal chromosomes in our analysis.  The data EnhancerPredictions_*.txt from the repo can be directly used here.  
+However for researcher who is interested in playing directly CRHs in iPSC-derived neurons or in the 3 post-mortem brain tissues, they are available directly in RDS format.  
 
 ```r
 output_from_ABC = process.ABC("EnhancerPredictions_NEU_iPSC.txt")
