@@ -20,7 +20,7 @@ library(ensembldb)
 library(EnsDb.Hsapiens.v86)
 ```
 
-# CRH construction
+# CRH construction and descriptive metrics
 Since you obtained the output file from the ABC-Score, you should use **process.ABC** from _code_CRHs_ script. Basically, the function adds new columns (typeOf, startProm, endProm) and removes X chromosome contacts, since we focus on autosomal chromosomes in our analysis.  The data EnhancerPredictions_*.txt from the repo can be directly used here.  
 However for researcher who is interested in playing directly CRHs in iPSC-derived neurons or in the 3 post-mortem brain tissues, they are available directly in RDS format.  
 
@@ -78,3 +78,22 @@ N_connect_prom_per_CRH = aggregate(TargetGene~membership,output_from_ABC,functio
 N_connect_dist_per_CRH = aggregate(name~membership,output_from_ABC, function(x) mean(table(x)))
 ```
 
+In our paper we proposed to evaluate CRHs complexities through the prism of promoter and enhancer connections with 3 different metrics, monogamous relationships, 1-1-N connections and polygamous contacts, respectively.  
+```r
+Complexity.CRHs(graph_from_ABC, unique_enhancers, unique_genes, extract.central.genes=T)
+```
+# CRHs and others 3D features  
+
+In order to compare CRHs with others well-known 3D features you need to have structures either in GRange format or directly in text-separated format.   
+
+### CRHs and A/B Compartments
+A/B compartments are high-order structures known to be associated with open-chromatin characteristics strongly defining active elements (A) and heterochromatin associated with inactive elements (B). In the master branch you will find taloggcc files representing A/B compartments in each of our cell-lines or tissues.  The following code will give you the kind of compartment overlapped by CRHs, either AA, AB or BB.  
+
+```r
+load(taloggcc.RData)
+
+AB_compartments = precompute_AB(taloggcc)
+GRanges_CRHs = coverage.by.CRH(graph_ABC, output_from_ABC)$clusters
+
+overlaps_CRHs_to_AB(GRanges_CRHs, AB_compartments)
+```
